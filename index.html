@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brilliant Candle | Appointment Tracking</title>
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --bg-color: #fdfbf7; /* Warm paper-like off-white */
+            --text-color: #1a1a1a; /* Soft black */
+            --brand-black: #000000;
+            --accent-gray: #e5e5e5;
+            --border-style: 3px solid var(--brand-black);
+            --font-main: 'Georgia', 'Times New Roman', serif;
+            --font-display: 'Courier New', Courier, monospace; /* For typewriter feel */
+            --spacing-unit: 2rem;
+            --container-width: 1100px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            font-size: 18px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            filter: grayscale(100%) contrast(1.1); /* Old photo look */
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3, h4 {
+            font-family: var(--font-main);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            border-bottom: var(--border-style);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        /* Decorative lines for headers */
+        h2::after {
+            content: "♦";
+            display: block;
+            font-size: 1.5rem;
+            margin-top: 0.5rem;
+            color: var(--brand-black);
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- LAYOUT UTILITIES --- */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 var(--spacing-unit);
+        }
+
+        .section {
+            padding: 5rem 0;
+            border-bottom: 1px solid #ccc;
+        }
+
+        /* --- BUTTONS & CTA --- */
+        .btn {
+            display: inline-block;
+            background-color: var(--brand-black);
+            color: #fff;
+            padding: 1rem 2rem;
+            font-family: var(--font-display);
+            font-weight: bold;
+            text-transform: uppercase;
+            border: var(--border-style);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: #fff;
+            color: var(--brand-black);
+            box-shadow: 4px 4px 0 var(--brand-black);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--brand-black);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--brand-black);
+            color: #fff;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: var(--brand-black);
+            color: #fff;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 5px solid #fff;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: -1px;
+            border: 2px solid #fff;
+            padding: 0.25rem 0.75rem;
+        }
+
+        .logo span {
+            font-family: var(--font-main);
+            font-style: italic;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ccc;
+            text-decoration: underline;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 8rem 0 6rem;
+            background-image: radial-gradient(#d4d4d4 1px, transparent 1px);
+            background-size: 20px 20px; /* Dot pattern for texture */
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #444;
+        }
+
+        .newsletter-cta {
+            margin-top: 3rem;
+            padding: 2rem;
+            border: var(--border-style);
+            background: #fff;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        input[type="email"] {
+            padding: 1rem;
+            border: 2px solid var(--brand-black);
+            font-family: var(--font-main);
+            font-size: 1rem;
+            width: 300px;
+            background: #fdfbf7;
+        }
+
+        /* --- ABOUT TEAM --- */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .team-card {
+            border: var(--border-style);
+            background: #fff;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .team-card img {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%; /* Even in old styles, portraits were often circular/oval */
+            border: 2px solid var(--brand-black);
+            object-fit: cover;
+        }
+
+        .team-role {
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: #666;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* --- PRODUCT SECTION --- */
+        .product-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .product-visual {
+            border: var(--border-style);
+            padding: 1rem;
+            background: #fff;
+            box-shadow: 10px 10px 0 rgba(0,0,0,0.1);
+        }
+
+        .feature-list li {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+            position: relative;
+            font-family: var(--font-display);
+        }
+
+        .feature-list li::before {
+            content: "+";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* --- BLOG SECTION --- */
+        .blog-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .blog-entry {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px dashed var(--brand-black);
+        }
+
+        .blog-date {
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            text-align: right;
+            padding-top: 0.5rem;
+        }
+
+        .blog-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-family: var(--font-main);
+        }
+
+        .read-more {
+            font-family: var(--font-display);
+            font-weight: bold;
+            text-decoration: underline;
+            font-size: 0.9rem;
+        }
+
+        /* --- INFORMATION & CONTACT --- */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .info-box {
+            background: #fff;
+            border: var(--border-style);
+            padding: 2rem;
+        }
+
+        .info-row {
+            margin-bottom: 1.5rem;
+        }
+
+        .info-label {
+            font-family: var(--font-display);
+            font-weight: bold;
+            text-transform: uppercase;
+            display: block;
+            font-size: 0.8rem;
+        }
+
+        form.contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 1rem;
+            border: 2px solid var(--brand-black);
+            font-family: var(--font-main);
+            background: #fdfbf7;
+            resize: vertical;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--brand-black);
+            color: #fff;
+            padding: 3rem 0;
+            text-align: center;
+            font-family: var(--font-display);
+            font-size: 0.8rem;
+        }
+
+        .footer-links {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links a {
+            margin: 0 1rem;
+            text-decoration: underline;
+        }
+
+        /* --- RESPONSIVE MEDIA QUERIES --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.8rem; }
+            
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .product-layout, 
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .blog-entry {
+                grid-template-columns: 1fr;
+            }
+            
+            .blog-date {
+                text-align: left;
+                margin-bottom: 0.5rem;
+            }
+
+            input[type="email"] {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">BRILLIANT <span>CANDLE</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#about">Team</a></li>
+                    <li><a href="#products">Product</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Hero / Landing Page -->
+        <section class="section hero">
+            <div class="container hero-content">
+                <h1>Keep Track.<br>Honor Your Time.</h1>
+                <p class="hero-subtitle">Brilliant Candle combines innovative software with an easy-to-use interface to help you manage your appointments on the go. Old-school reliability for the modern millennial.</p>
+                
+                <div class="newsletter-cta">
+                    <h3>Stay In The Loop</h3>
+                    <p>Subscribe to our newsletter for productivity tips and updates.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault();">
+                        <input type="email" placeholder="Enter your email address..." required>
+                        <button type="submit" class="btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- About The Team -->
+        <section id="about" class="section">
+            <div class="container">
+                <h2>About The Team</h2>
+                <div class="team-grid">
+                    <article class="team-card">
+                        <img src="https://picsum.photos/seed/ceo/200/200" alt="Sarah Jenkins">
+                        <h3>Sarah Jenkins</h3>
+                        <span class="team-role">Founder & CEO</span>
+                        <p>Former archivist turned software visionary. Sarah believes that the best way to plan the future is by respecting the methods of the past.</p>
+                    </article>
+                    <article class="team-card">
+                        <img src="https://picsum.photos/seed/cto/200/200" alt="David Ross">
+                        <h3>David Ross</h3>
+                        <span class="team-role">Lead Developer</span>
+                        <p>A code poet who specializes in clean, efficient architecture. David ensures our interface is as smooth as ink on paper.</p>
+                    </article>
+                    <article class="team-card">
+                        <img src="https://picsum.photos/seed/design/200/200" alt="Elena Wu">
+                        <h3>Elena Wu</h3>
+                        <span class="team-role">Head of Product</span>
+                        <p>Bridging the gap between nostalgia and utility. Elena curates the user experience to feel both familiar and groundbreaking.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Page Section -->
+        <section id="products" class="section">
+            <div class="container">
+                <div class="product-layout">
+                    <div class="product-text">
+                        <h2>Our Product</h2>
+                        <p>The Brilliant Candle web application is your digital pocket ledger. Designed for the busy millennial who values structure, our tool allows you to track appointments with precision.</p>
+                        <p>Experience the nostalgia of a written planner combined with the speed of modern cloud technology.</p>
+                        <ul class="feature-list">
+                            <li>Mobile-first responsive design</li>
+                            <li>Real-time synchronization</li>
+                            <li>Minimalist, distraction-free interface</li>
+                            <li>Automated "Burning" reminders</li>
+                        </ul>
+                        <br>
+                        <a href="#contact" class="btn">Request Demo</a>
+                    </div>
+                    <div class="product-visual">
+                        <!-- Abstract representation of the app interface -->
+                        <div style="background:#fff; border:1px solid #000; padding:20px; box-shadow: 5px 5px 0 #ccc;">
+                            <div style="border-bottom:2px solid #000; margin-bottom:15px; padding-bottom:10px; font-family:var(--font-display); font-weight:bold;">TODAY'S SCHEDULE</div>
+                            <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-family:var(--font-display); font-size:0.9rem;">
+                                <span>09:00 AM</span>
+                                <span>Team Standup</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-family:var(--font-display); font-size:0.9rem;">
+                                <span>11:30 AM</span>
+                                <span>Client Review</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-family:var(--font-display); font-size:0.9rem;">
+                                <span>02:00 PM</span>
+                                <span>Deep Work Block</span>
+                            </div>
+                            <div style="margin-top:20px; text-align:center;">
+                                <div style="background:#000; color:#fff; padding:5px; display:inline-block; font-size:0.8rem;">SYNCED</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Section -->
+        <section id="blog" class="section">
+            <div class="container">
+                <h2>The Daily Ledger</h2>
+                <div class="blog-list">
+                    <article class="blog-entry">
+                        <div class="blog-date">Oct 12, 2023</div>
+                        <div class="blog-content">
+                            <h3>Why Analog Matters in a Digital Age</h3>
+                            <p>We explore the psychological benefits of interfaces that mimic physical tools, and why millennials are craving "slow tech" in their fast-paced lives.</p>
+                            <a href="#" class="read-more">Read Full Entry &rarr;</a>
+                        </div>
+                    </article>
+                    <article class="blog-entry">
+                        <div class="blog-date">Sep 28, 2023</div>
+                        <div class="blog-content">
+                            <h3>5 Ways to Reduce Meeting Fatigue</h3>
+                            <p>Our groundbreaking technology isn't just about tracking; it's about managing your energy. Here is how our users are reclaiming their time.</p>
+                            <a href="#" class="read-more">Read Full Entry &rarr;</a>
+                        </div>
+                    </article>
+                    <article class="blog-entry">
+                        <div class="blog-date">Sep 15, 2023</div>
+                        <div class="blog-content">
+                            <h3>The History of the Appointment Book</h3>
+                            <p>A look back at the leather-bound ledgers of the 1920s that inspired the design philosophy of Brilliant Candle.</p>
+                            <a href="#" class="read-more">Read Full Entry &rarr;</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Information & Contact Page Section -->
+        <section id="contact" class="section">
+            <div class="container">
+                <h2>Get In Touch</h2>
+                <div class="contact-layout">
+                    
+                    <!-- Information / Address -->
+                    <div class="info-box">
+                        <h3>Company Information</h3>
+                        <br>
+                        <div class="info-row">
+                            <span class="info-label">Address</span>
+                            <p>123 Ledger Lane, Suite 400<br>Historic District, NY 10012</p>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">General Inquiries</span>
+                            <p>hello@brilliantcandle.com</p>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Support</span>
+                            <p>support@brilliantcandle.com</p>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Hours</span>
+                            <p>Mon - Fri: 9:00 AM - 5:00 PM EST</p>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent. We will contact you shortly.');">
+                        <h3>Send a Message</h3>
+                        <div>
+                            <label for="name" class="info-label">Name</label>
+                            <input type="text" id="name" style="width:100%; padding:10px; border:2px solid #000; background:#fdfbf7; font-family:var(--font-main);" required>
+                        </div>
+                        <div>
+                            <label for="email" class="info-label">Email</label>
+                            <input type="email" id="email" style="width:100%; padding:10px; border:2px solid #000; background:#fdfbf7; font-family:var(--font-main);" required>
+                        </div>
+                        <div>
+                            <label for="message" class="info-label">Message</label>
+                            <textarea id="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Submit Inquiry</button>
+                    </form>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#products">Product</a>
+                <a href="#blog">Blog</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+            <p>&copy; 2023 Brilliant Candle. All Rights Reserved.</p>
+            <p style="margin-top: 0.5rem; opacity: 0.6;">Illuminating your schedule.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
